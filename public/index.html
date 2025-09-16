@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Конструктор заказа</title>
+    <style>
+        body {
+            font-family: 'Hoaufi KomnnexY np', cursive; /* Установка шрифта */
+            background-color: rgb(247,233,223); /* Задний фон */
+            color: #333; /* Цвет текста */
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* Центровка по горизонтали */
+            padding: 20px; /* Отступы */
+        }
+
+        h1, h3 {
+            color: #333; /* Цвет заголовков */
+        }
+
+        .section {
+            background-color: #fff; /* Цвет контейнеров */
+            border-radius: 20px; /* Закругление углов */
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Тень для секций */
+            padding: 20px; /* Внутренние отступы */
+            margin-bottom: 20px; /* Отступ между секциями */
+            width: 100%;
+            max-width: 600px; /* Максимальная ширина секции */
+            box-sizing: border-box; /* Учитываем отступы в ширине */
+        }
+
+        .input-group {
+            margin-bottom: 15px; /* Отступ между группами ввода */
+        }
+
+        button {
+            background-color: #99c; /* Цвет кнопки */
+            border: none;
+            border-radius: 60px; /* Радиус углов */
+            padding: 10px 20px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s; /* Плавный переход */
+            font-size: 16px;
+            color: #fff; /* Цвет текста кнопки */
+        }
+
+        button:hover {
+            background-color: rgb(67, 84, 119); /* Цвет кнопки при наведении */
+        }
+
+        button:active {
+            background-color: rgb(67, 84, 119); /* Цвет кнопки после нажатия */
+            transform: scale(0.95); /* Эффект нажатия */
+        }
+
+        .color-button {
+            display: inline-block; /* Для размещения кнопок в строку */
+            width: 50px;
+            height: 50px;
+            border-radius: 50%; /* Круглая форма */
+            margin: 5px; /* Отступ между кнопками */
+            cursor: pointer; /* Курсор при наведении */
+            border: 2px solid transparent; /* Начальная рамка */
+            transition: border 0.3s; /* Плавный переход для рамки */
+        }
+
+        .decor-button {
+            background-color: #99c; /* Цвет кнопки для декора */
+            border: none;
+            border-radius: 60px; /* Радиус углов */
+            padding: 10px 15px;
+            margin-right: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s; /* Плавный переход */
+        }
+
+        .decor-button:hover {
+            background-color: rgb(67, 84, 119); /* Цвет кнопки для декора при наведении */
+        }
+
+        .decor-button:active {
+            background-color: rgb(67, 84, 119); /* Цвет кнопки для декора после нажатия */
+            transform: scale(0.95); /* Эффект нажатия */
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none; /* Убираем стандартный стиль */
+            width: 100%;
+            height: 10px; /* Высота ползунка */
+            border-radius: 5px; /* Закругление ползунка */
+            background: #dcdcdc; /* Цвет фона ползунка */
+            outline: none; /* Убираем обводку */
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none; /* Убираем стандартный стиль */
+            appearance: none;
+            width: 20px; /* Ширина ползунка */
+            height: 20px; /* Высота ползунка */
+            border-radius: 50%; /* Круглая форма */
+            background: #99c; /* Цвет ползунка */
+            cursor: pointer; /* Курсор при наведении */
+        }
+
+        input[type="text"], input[type="email"] {
+            width: 100%; /* Ширина полей ввода */
+            padding: 10px;
+            border-radius: 5px; /* Закругление углов */
+            border: 1px solid #ccc; /* Цвет границы */
+            margin-bottom: 10px; /* Отступ между полями ввода */
+        }
+
+        #submitOrderButton {
+            background-color: #99c; /* Цвет кнопки Заказать */
+            color: white; /* Цвет текста */
+            border-radius: 60px; /* Радиус углов */
+            padding: 10px 20px;
+            transition: background-color 0.3s, transform 0.2s; /* Плавный переход */
+        }
+
+        #submitOrderButton:hover {
+            background-color: rgb(67, 84, 119); /* Цвет кнопки Заказать при наведении */
+        }
+
+        #submitOrderButton:active {
+            background-color: rgb(67, 84, 119); /* Цвет кнопки Заказать после нажатия */
+            transform: scale(0.95); /* Эффект нажатия */
+        }
+    </style>
+</head>
+<body>
+    <h1>Конструктор заказа</h1>
+
+    <div id="sheetsContainer" class="section">
+        <h3>Простыня</h3>
+        <div class="input-group">
+            <button onclick="selectSheetType('onElastic', this)">На резинке</button>
+            <button onclick="selectSheetType('withoutElastic', this)">Без резинки</button>
+        </div>
+        <div class="input-group">
+            <label>Цвет:</label>
+            <div id="sheetColorButtons"></div>
+        </div>
+        <div class="input-group">
+            <label>Длина:</label>
+            <input type="range" min="130" max="300" value="130" onchange="updateSheetLength(this.value)">
+            <span id="sheetLengthValue">130</span> см
+        </div>
+        <div class="input-group">
+            <label>Ширина:</label>
+            <input type="range" min="130" max="300" value="130" onchange="updateSheetWidth(this.value)">
+            <span id="sheetWidthValue">130</span> см
+        </div>
+        <button onclick="addSheet()">Добавить простыню</button>
+        <h5>нажмите для добавления</h5>
+        <div id="sheetsList"></div>
+    </div>
+
+    <div id="pillowcasesContainer" class="section">
+        <h3>Наволочка</h3>
+        <div class="input-group">
+            <button onclick="selectPillowcaseType('withZipper', this)">На молнии</button>
+            <button onclick="selectPillowcaseType('withoutZipper', this)">Без молнии</button>
+        </div>
+        <div class="input-group">
+            <label>Цвет:</label>
+            <div id="pillowcaseColorButtons"></div>
+        </div>
+        <div class="input-group">
+            <label>Декор:</label>
+            <div id="decorButtons">
+                <button class="decor-button" onclick="selectPillowcaseDecor('narrowFrame', this)">Рамка с узким кантом</button>
+                <button class="decor-button" onclick="selectPillowcaseDecor('ruffles', this)">Рюши</button>
+                <button class="decor-button" onclick="selectPillowcaseDecor('contrastFrame', this)">Контрастная рамка</button>
+            </div>
+            <div id="pillowcaseDecorColorButtons" style="display:none;"></div>
+        </div>
+        <div class="input-group">
+            <label>Длина:</label>
+            <input type="range" min="40" max="90" value="40" onchange="updatePillowcaseLength(this.value)">
+            <span id="pillowcaseLengthValue">40</span> см
+        </div>
+        <div class="input-group">
+            <label>Ширина:</label>
+            <input type="range" min="40" max="90" value="40" onchange="updatePillowcaseWidth(this.value)">
+            <span id="pillowcaseWidthValue">40</span> см
+        </div>
+        <button onclick="addPillowcase()">Добавить наволочку</button>
+        <h5>нажмите для добавления</h5>
+        <div id="pillowcasesList"></div>
+    </div>
+
+    <div id="duvetsContainer" class="section">
+        <h3>Пододеяльник</h3>
+        <div class="input-group">
+            <button onclick="selectDuvetType('onElastic', this)">На молнии</button>
+            <button onclick="selectDuvetType('withoutElastic', this)">Без молнии</button>
+        </div>
+        <div class="input-group">
+            <label>Цвет:</label>
+            <div id="duvetColorButtons"></div>
+        </div>
+        <div class="input-group">
+            <label>Длина:</label>
+            <input type="range" min="130" max="300" value="130" onchange="updateDuvetLength(this.value)">
+            <span id="duvetLengthValue">130</span> см
+        </div>
+        <div class="input-group">
+            <label>Ширина:</label>
+            <input type="range" min="130" max="300" value="130" onchange="updateDuvetWidth(this.value)">
+            <span id="duvetWidthValue">130</span> см
+        </div>
+        <button onclick="addDuvet()">Добавить пододеяльник</button>
+        <h5>нажмите для добавления</h5>
+        <div id="duvetsList"></div>
+    </div>
+
+    <div class="section">
+        <h3>Контактные данные</h3>
+        <input type="text" id="userPhone" placeholder="Ваш номер телефона" required>
+        <input type="email" id="userEmail" placeholder="Ваш email" required>
+        <h5>В течении 12 часов с вами свяжуться для подтверждения заказа</h5>
+    </div>
+
+    <button id="submitOrderButton" onclick="submitOrder()">Заказать</button>
+
+    <script>
+        let sheets = [];
+        let pillowcases = [];
+        let duvets = [];
+        let currentSheetType, currentPillowcaseType, currentDuvetType;
+        let currentSheetColor, currentPillowcaseColor, currentDuvetColor;
+        let currentPillowcaseDecor;
+
+        async function loadColors() {
+            const response = await fetch('/api/colors');
+            const colors = await response.json();
+            const sheetColorButtons = document.getElementById('sheetColorButtons');
+            const pillowcaseColorButtons = document.getElementById('pillowcaseColorButtons');
+            const duvetColorButtons = document.getElementById('duvetColorButtons');
+
+            colors.forEach(color => {
+                // Кнопка для простыни
+                const sheetButton = createColorButton(color);
+                sheetButton.onclick = () => selectColor('sheet', color.id, sheetButton);
+                sheetColorButtons.appendChild(sheetButton);
+
+                // Кнопка для наволочки
+                const pillowcaseButton = createColorButton(color);
+                pillowcaseButton.onclick = () => selectColor('pillowcase', color.id, pillowcaseButton);
+                pillowcaseColorButtons.appendChild(pillowcaseButton);
+
+                // Кнопка для пододеяльника
+                const duvetButton = createColorButton(color);
+                duvetButton.onclick = () => selectColor('duvet', color.id, duvetButton);
+                duvetColorButtons.appendChild(duvetButton);
+            });
+        }
+
+        function createColorButton(color) {
+            const button = document.createElement('div');
+            button.className = 'color-button';
+            button.style.backgroundColor = color.hex; // Используем hex для цвета
+            return button;
+        }
+
+        function selectColor(type, colorId, button) {
+            // Убираем рамку с предыдущих выбранных кнопок только в текущем разделе
+            const colorButtonsContainer = button.parentElement; // Получаем контейнер с кнопками
+            const allButtons = colorButtonsContainer.querySelectorAll('.color-button'); // Ищем только внутри этого контейнера
+            allButtons.forEach(btn => {
+                btn.style.border = '2px solid transparent'; // Убираем рамку
+            });
+
+            // Устанавливаем текущий цвет
+            if (type === 'sheet') {
+                currentSheetColor = colorId;
+            } else if (type === 'pillowcase') {
+                currentPillowcaseColor = colorId;
+            } else if (type === 'duvet') {
+                currentDuvetColor = colorId;
+            }
+
+            // Добавляем рамку для выбранного цвета
+            button.style.border = '2px solid rgb(67, 84, 119)'; // Цвет рамки для выбранного цвета
+        }
+
+        function selectSheetType(type, button) {
+            currentSheetType = type;
+            updateButtonState(button);
+        }
+
+        function selectPillowcaseType(type, button) {
+            currentPillowcaseType = type;
+            updateButtonState(button);
+        }
+
+        function selectPillowcaseDecor(decor, button) {
+            currentPillowcaseDecor = decor;
+            updateButtonState(button);
+            document.getElementById('pillowcaseDecorColorButtons').style.display = 'block';
+            loadDecorColors(); // Загрузить цвета для декора
+        }
+
+        function selectDuvetType(type, button) {
+            currentDuvetType = type;
+            updateButtonState(button);
+        }
+
+        function updateButtonState(selectedButton) {
+            const buttons = selectedButton.parentElement.querySelectorAll('button');
+            buttons.forEach(button => {
+                button.classList.remove('active');
+                button.style.backgroundColor = '#99c'; // Сброс цвета кнопки
+            });
+            selectedButton.classList.add('active');
+            selectedButton.style.backgroundColor = 'rgb(67, 84, 119)'; // Цвет кнопки при активации
+        }
+
+        function updateSheetLength(value) {
+            document.getElementById('sheetLengthValue').textContent = value;
+        }
+
+        function updateSheetWidth(value) {
+            document.getElementById('sheetWidthValue').textContent = value;
+        }
+
+        function addSheet() {
+            const length = document.querySelector('input[type="range"][onchange*="updateSheetLength"]').value;
+            const width = document.querySelector('input[type="range"][onchange*="updateSheetWidth"]').value;
+            sheets.push({ type: currentSheetType, color: currentSheetColor, length, width });
+
+            const sheetsList = document.getElementById('sheetsList');
+            const sheetItem = document.createElement('div');
+            sheetItem.textContent = `Простыня: ${currentSheetType}, Цвет: ${currentSheetColor}, Длина: ${length}, Ширина: ${width}`;
+            sheetsList.appendChild(sheetItem);
+        }
+
+        function updatePillowcaseLength(value) {
+            document.getElementById('pillowcaseLengthValue').textContent = value;
+        }
+
+        function updatePillowcaseWidth(value) {
+            document.getElementById('pillowcaseWidthValue').textContent = value;
+        }
+
+        function addPillowcase() {
+            const length = document.querySelector('input[type="range"][onchange*="updatePillowcaseLength"]').value;
+            const width = document.querySelector('input[type="range"][onchange*="updatePillowcaseWidth"]').value;
+            pillowcases.push({ type: currentPillowcaseType, color: currentPillowcaseColor, decor: currentPillowcaseDecor, length, width });
+
+            const pillowcasesList = document.getElementById('pillowcasesList');
+            const pillowcaseItem = document.createElement('div');
+            pillowcaseItem.textContent = `Наволочка: ${currentPillowcaseType}, Цвет: ${currentPillowcaseColor}, Декор: ${currentPillowcaseDecor}, Длина: ${length}, Ширина: ${width}`;
+            pillowcasesList.appendChild(pillowcaseItem);
+        }
+
+        function updateDuvetLength(value) {
+            document.getElementById('duvetLengthValue').textContent = value;
+        }
+
+        function updateDuvetWidth(value) {
+            document.getElementById('duvetWidthValue').textContent = value;
+        }
+
+        function addDuvet() {
+            const length = document.querySelector('input[type="range"][onchange*="updateDuvetLength"]').value;
+            const width = document.querySelector('input[type="range"][onchange*="updateDuvetWidth"]').value;
+            duvets.push({ type: currentDuvetType, color: currentDuvetColor, length, width });
+
+            const duvetsList = document.getElementById('duvetsList');
+            const duvetItem = document.createElement('div');
+            duvetItem.textContent = `Пододеяльник: ${currentDuvetType}, Цвет: ${currentDuvetColor}, Длина: ${length}, Ширина: ${width}`;
+            duvetsList.appendChild(duvetItem);
+        }
+
+        async function submitOrder() {
+            const userPhone = document.getElementById('userPhone').value;
+            const userEmail = document.getElementById('userEmail').value;
+
+            const orderData = {
+                user: {
+                    phone: userPhone,
+                    email: userEmail
+                },
+                sheets,
+                pillowcases,
+                duvets
+            };
+
+            const response = await fetch('/api/orders', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(orderData)
+            });
+
+            if (response.ok) {
+                alert('Заказ успешно оформлен!');
+                // Очистка формы после успешного заказа
+                sheets = [];
+                pillowcases = [];
+                duvets = [];
+            } else {
+                alert('Произошла ошибка при оформлении заказа.');
+            }
+        }
+
+        // Загрузка цветов при загрузке страницы
+        window.onload = loadColors;
+    </script>
+</body>
+</html>
+
